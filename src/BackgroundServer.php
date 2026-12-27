@@ -37,7 +37,7 @@ class BackgroundServer
         }
 
         // The process that's still running is the subprocess. Let's kill that seperatly.
-        $pid = trim(`ps aux --no-headings | cat | grep "php -S" | grep -v grep | awk '{ print $2 }' | head -1`, "\n");
+        $pid = trim((string) shell_exec('ps aux --no-headings | cat | grep "php -S" | grep -v grep | awk \'{ print $2 }\' | head -1'), "\n");
         if (is_numeric($pid)) {
             posix_kill($pid, 9);
         }
@@ -96,7 +96,6 @@ class BackgroundServer
         curl_setopt($ch, CURLOPT_TIMEOUT, 1);
         curl_exec($ch);
         $httpStatus = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
 
         return $httpStatus === 200;
     }
